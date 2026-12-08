@@ -2176,174 +2176,10 @@ input:focus, textarea:focus {
   font-size: clamp(22px, 2.4vw, 34px) !important;
 }
 
-/* ═══════════════════════════════════════════════════════
-   THEME TOGGLE BUTTON
-═══════════════════════════════════════════════════════ */
-#theme-toggle {
-  position: fixed;
-  top: 20px; right: 20px;
-  z-index: 500;
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.15);
-  background: rgba(8,8,12,0.75);
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-}
-#theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
-body.day-mode #theme-toggle {
-  background: rgba(255,255,255,0.85);
-  border-color: rgba(0,0,0,0.1);
-  color: #1a3a6b;
-}
-
-/* ═══════════════════════════════════════════════════════
-   DAY MODE — PAGE GLOBALE
-═══════════════════════════════════════════════════════ */
-body.day-mode {
-  background: #e8f4ff !important;
-}
-
-/* ── HERO DAY ── */
-body.day-mode #hero {
-  background: linear-gradient(160deg,
-    #0a2a5e 0%, #0d47a1 20%,
-    #1976d2 45%, #42a5f5 65%,
-    #90caf9 82%, #e3f2fd 100%) !important;
-}
-body.day-mode #hero-video { opacity: 0 !important; transition: opacity 0.8s ease; }
-body.day-mode .hero-overlay {
-  background:
-    radial-gradient(ellipse 60% 50% at 80% 15%, rgba(255,255,200,0.25) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 60% at 10% 80%, rgba(255,255,255,0.15) 0%, transparent 60%),
-    linear-gradient(to bottom, rgba(255,255,255,0.0) 0%, rgba(232,244,255,0.6) 100%) !important;
-}
-body.day-mode .hero-statement { color: #fff !important; text-shadow: 0 2px 20px rgba(0,0,0,0.3); }
-body.day-mode .hero-statement em { color: #7dd3fc !important; }
-body.day-mode .hero-bottom-name { color: rgba(255,255,255,0.95) !important; }
-body.day-mode .hero-bottom-role { color: rgba(255,255,255,0.7) !important; }
-body.day-mode .hero-nav a { color: rgba(255,255,255,0.8) !important; }
-body.day-mode .scroll-hint { color: rgba(255,255,255,0.5) !important; border-color: rgba(255,255,255,0.3) !important; }
-
-/* Sun glow */
-body.day-mode #hero::after {
-  content: '';
-  position: absolute;
-  top: -60px; right: 8%;
-  width: 320px; height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,200,0.55) 0%, rgba(255,236,100,0.2) 40%, transparent 70%);
-  filter: blur(20px);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ── FLOATING CLOUDS (day mode only) ── */
-.day-cloud {
-  display: none;
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(2px);
-  pointer-events: none;
-  z-index: 1;
-  animation: cloud-drift 18s ease-in-out infinite;
-}
-body.day-mode .day-cloud { display: block; }
-.day-cloud.dc1 {
-  top: 20%; left: 10%;
-  width: 180px; height: 55px;
-  background:
-    radial-gradient(circle at 30% 40%, #fff 0%, #fff 35%, transparent 65%),
-    radial-gradient(circle at 65% 25%, #f0f8ff 0%, rgba(240,248,255,0) 60%),
-    radial-gradient(circle at 55% 65%, #dbeafe 0%, transparent 50%);
-  opacity: 0.7;
-  animation-delay: 0s; animation-duration: 20s;
-}
-.day-cloud.dc2 {
-  top: 12%; right: 15%;
-  width: 140px; height: 42px;
-  background:
-    radial-gradient(circle at 35% 35%, #fff 0%, #fff 40%, transparent 68%),
-    radial-gradient(circle at 60% 30%, #e0f2fe 0%, transparent 55%);
-  opacity: 0.6;
-  animation-delay: 3s; animation-duration: 24s;
-}
-.day-cloud.dc3 {
-  top: 38%; left: 55%;
-  width: 100px; height: 30px;
-  background: radial-gradient(circle at 40% 40%, #fff 0%, rgba(255,255,255,0) 65%);
-  opacity: 0.5;
-  animation-delay: 7s; animation-duration: 16s;
-}
-@keyframes cloud-drift {
-  0%,100% { transform: translateX(0) translateY(0); }
-  33%      { transform: translateX(14px) translateY(-5px); }
-  66%      { transform: translateX(-8px) translateY(4px); }
-}
-
-/* ── BIRDS (day mode) ── */
-.day-bird {
-  display: none;
-  position: absolute;
-  width: 22px; height: auto;
-  opacity: 0.35;
-  animation: bird-bob 5s ease-in-out infinite;
-  z-index: 2; pointer-events: none;
-}
-body.day-mode .day-bird { display: block; }
-.day-bird path { fill: none; stroke: #1a3a6b; stroke-width: 1.5; stroke-linecap: round; }
-.db1 { top: 18%; left: 38%; animation-delay: 0s; }
-.db2 { top: 28%; left: 72%; width: 16px; animation-delay: 1.5s; opacity: 0.25; }
-.db3 { top: 10%; left: 60%; width: 18px; animation-delay: 0.8s; }
-@keyframes bird-bob {
-  0%,100% { transform: translateY(0); }
-  50%      { transform: translateY(-7px); }
-}
-
-/* ── SECTIONS DAY ── */
-body.day-mode section:not(#hero) {
-  background: #e8f4ff !important;
-}
-body.day-mode .section-h,
-body.day-mode .section-eyebrow + h2 { color: #0a2240 !important; }
-body.day-mode .section-eyebrow { color: #0284c7 !important; }
-body.day-mode .muted,
-body.day-mode p { color: #2a4a70; }
-body.day-mode .card, body.day-mode .proj-card,
-body.day-mode .skill-cat, body.day-mode .edu-card,
-body.day-mode .tl-card, body.day-mode .exp-card,
-body.day-mode .cert-card {
-  background: #ffffff !important;
-  border-color: #c0d8f0 !important;
-  color: #0a2240;
-  box-shadow: 0 4px 24px rgba(10,42,94,0.08) !important;
-}
-body.day-mode .contact-inner { color: #0a2240; }
-body.day-mode #scroll-nav {
-  background: rgba(232,244,255,0.9) !important;
-  border-bottom: 1px solid rgba(0,0,0,0.08) !important;
-}
-body.day-mode .nav-logo,
-body.day-mode .nav-links a { color: #0a2240 !important; }
-body.day-mode .contact-form input,
-body.day-mode .contact-form textarea,
-body.day-mode .contact-field {
-  background: #fff !important;
-  border-color: #c0d8f0 !important;
-  color: #0a2240 !important;
-}
-
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 </head>
 <body>
-<button id="theme-toggle" onclick="toggleTheme()" title="Changer le thème">☀</button>
 <!-- MARVEL INTRO OVERLAY -->
 <div id="intro-overlay">
   <canvas id="intro-canvas"></canvas>
@@ -2436,7 +2272,7 @@ body.day-mode .contact-field {
       <span id="hero-greeting">Paurtheiv Krishna Laxman</span>
     </div>
     <div class="hero-bottom-role hero-anim hero-anim-d3" id="hero-role">
-      DÉVELOPPEUR · RÉSEAUX · CYBERSÉCURITÉ · ESEO 2026
+      DÉVELOPPEUR · RÉSEAUX · CYBERSÉCURITÉ · ESEO 2026–2029
     </div>
     <div class="hero-bottom-btns hero-anim hero-anim-d4">
       <a href="#projects" class="btn btn-p" id="btn-projects">Voir mes projets →</a>
@@ -2446,14 +2282,6 @@ body.day-mode .contact-field {
   </div>
 
   <div class="scroll-hint"><div class="scroll-mouse"><div class="scroll-ball"></div></div><span class="scroll-hint-txt" id="scroll-hint-txt">Scroll</span></div>
-  <!-- Day mode clouds -->
-  <div class="day-cloud dc1"></div>
-  <div class="day-cloud dc2"></div>
-  <div class="day-cloud dc3"></div>
-  <!-- Day mode birds -->
-  <svg class="day-bird db1" viewBox="0 0 40 20"><path d="M2 10 Q10 2 20 8 Q30 2 38 10"/></svg>
-  <svg class="day-bird db2" viewBox="0 0 40 20"><path d="M2 10 Q10 2 20 8 Q30 2 38 10"/></svg>
-  <svg class="day-bird db3" viewBox="0 0 40 20"><path d="M2 10 Q10 2 20 8 Q30 2 38 10"/></svg>
 </section>
 
 
@@ -2466,9 +2294,9 @@ body.day-mode .contact-field {
     <span class="marquee-item"><span class="m-dot"></span> Cybersécurité <span class="m-dot"></span></span>
     <span class="marquee-item">CTF <span class="m-accent">Top 5%</span> · 812 équipes <span class="m-dot"></span></span>
     <span class="marquee-item"><span class="m-dot"></span> Réseaux & Linux <span class="m-dot"></span></span>
-    <span class="marquee-item">ESEO Paris-Vélizy <span class="m-accent">2026</span> <span class="m-dot"></span></span>
+    <span class="marquee-item">ESEO Paris-Vélizy <span class="m-accent">2026–2029</span> <span class="m-dot"></span></span>
     <span class="marquee-item"><span class="m-dot"></span> Backend · API · MySQL <span class="m-dot"></span></span>
-    <span class="marquee-item">Alternance <span class="m-accent">Sept. 2026</span> <span class="m-dot"></span></span>
+    <span class="marquee-item">En poste <span class="m-accent">ESEO 2026–2029</span> <span class="m-dot"></span></span>
     <span class="marquee-item"><span class="m-dot"></span> BTS CIEL A · <span class="m-accent">16/20</span> <span class="m-dot"></span></span>
     <span class="marquee-item">Systèmes embarqués · ESP32 <span class="m-dot"></span></span>
     <!-- duplicate -->
@@ -2477,9 +2305,9 @@ body.day-mode .contact-field {
     <span class="marquee-item"><span class="m-dot"></span> Cybersécurité <span class="m-dot"></span></span>
     <span class="marquee-item">CTF <span class="m-accent">Top 5%</span> · 812 équipes <span class="m-dot"></span></span>
     <span class="marquee-item"><span class="m-dot"></span> Réseaux & Linux <span class="m-dot"></span></span>
-    <span class="marquee-item">ESEO Paris-Vélizy <span class="m-accent">2026</span> <span class="m-dot"></span></span>
+    <span class="marquee-item">ESEO Paris-Vélizy <span class="m-accent">2026–2029</span> <span class="m-dot"></span></span>
     <span class="marquee-item"><span class="m-dot"></span> Backend · API · MySQL <span class="m-dot"></span></span>
-    <span class="marquee-item">Alternance <span class="m-accent">Sept. 2026</span> <span class="m-dot"></span></span>
+    <span class="marquee-item">En poste <span class="m-accent">ESEO 2026–2029</span> <span class="m-dot"></span></span>
     <span class="marquee-item"><span class="m-dot"></span> BTS CIEL A · <span class="m-accent">16/20</span> <span class="m-dot"></span></span>
     <span class="marquee-item">Systèmes embarqués · ESP32 <span class="m-dot"></span></span>
   </div>
@@ -2495,10 +2323,10 @@ body.day-mode .contact-field {
         <p id="about-p1">
           Je suis <strong>Paurtheiv Krishna Laxman</strong>, titulaire du <strong>BTS CIEL A</strong>
           (Cybersécurité, Informatique et Électronique des Réseaux) obtenu en 2026 avec une moyenne de
-          <strong>16/20</strong> au Lycée Jean Jaurès d'Argenteuil, et admis en
-          <strong>cycle ingénieur à l'ESEO Paris-Vélizy</strong> pour la rentrée 2026.
-          Je recherche une alternance de 3 ans en systèmes, réseaux ou cybersécurité
-          (2 semaines entreprise / 2 semaines école).
+          <strong>16/20</strong> au Lycée Jean Jaurès d'Argenteuil, et actuellement en
+          <strong>cycle ingénieur à l'ESEO Paris-Vélizy</strong> (2026–2029).
+          Je recherche une entreprise d'accueil pour mon alternance de 3 ans
+          (systèmes, réseaux, cybersécurité ou IA).
         </p>
         <p id="about-p2">
           Ce qui me définit : une curiosité technique large. Je programme en
@@ -2510,8 +2338,9 @@ body.day-mode .contact-field {
         </p>
         <p id="about-p3">
           Mon <strong>stage chez Bilfinger Peters Engineering</strong> (support IT N1/N2,
-          ticketing, déploiement de postes, Active Directory) m'a apporté une première
-          expérience professionnelle concrète. Autonome, rigoureux et à l'aise en équipe,
+          ticketing ServiceNow, déploiement postes en production, Active Directory,
+          scripts PowerShell) m'a apporté une première expérience professionnelle concrète
+          en environnement industriel international. Autonome, rigoureux et à l'aise en équipe,
           je m'adapte rapidement à de nouveaux environnements techniques.
         </p>
       </div>
@@ -2649,7 +2478,21 @@ body.day-mode .contact-field {
           <span class="sp lvl-used">Arduino IDE</span>
           <span class="sp lvl-used">Postman</span>
           <span class="sp lvl-used">PIL / Pillow</span>
+          <span class="sp lvl-used">ServiceNow</span>
+          <span class="sp lvl-used">PowerShell</span>
+          <span class="sp lvl-notion">Docker</span>
           <span class="sp lvl-notion">Gantt / SysML</span>
+        </div>
+      </div>
+
+      <div class="skill-cat fade-up">
+        <h3>IA &amp; LLM</h3>
+        <div class="skill-pills">
+          <span class="sp lvl-used">Claude API</span>
+          <span class="sp lvl-used">Agents IA</span>
+          <span class="sp lvl-used">Prompt engineering</span>
+          <span class="sp lvl-notion">RAG</span>
+          <span class="sp lvl-notion">MCP (Model Context Protocol)</span>
         </div>
       </div>
 
@@ -2832,6 +2675,19 @@ body.day-mode .contact-field {
         <a href="https://github.com/Paurtheiv/file-attente-coiffure" target="_blank" style="margin-top:12px;font-size:12px;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px;">⬛ GitHub →</a>
       </div>
 
+      <div class="proj-card fade-up">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#0a0820 0%,#1a1040 100%);color:#a78bfa;"><span>🤖</span><span class="proj-thumb-label">BUSINESS CASE IA</span></div>
+        <div class="proj-year">Projet IA · 2026</div>
+        <h3>Business Case IA — Transformation digitale Bellanger Construction</h3>
+        <p>Étude et prototype d'une solution IA générative pour la transformation digitale d'une PME du BTP. Agents IA Claude API, pipeline RAG, MCP (Model Context Protocol), déploiement Netlify.</p>
+        <div class="proj-techs">
+          <span class="pt">Claude API</span><span class="pt">LLM</span><span class="pt">Agents IA</span><span class="pt">Netlify</span><span class="pt">IA générative</span>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+          <a href="https://paurtheiv-axem.netlify.app" target="_blank" style="font-size:12px;color:var(--green);text-decoration:none;display:inline-flex;align-items:center;gap:5px;">▶ Démo →</a>
+        </div>
+      </div>
+
   </div>
   </div>
 </section>
@@ -2948,16 +2804,15 @@ body.day-mode .contact-field {
       <div class="tl-item fade-up">
         <div class="tl-card-wrap">
           <div class="tl-card">
-            <div class="tl-role" id="exp1-role">Stagiaire Support Informatique — IT Support N1/N2</div>
+            <div class="tl-role" id="exp1-role">Stagiaire Développement &amp; Support Informatique</div>
             <div class="tl-co" id="exp1-co">Bilfinger Peters Engineering · Montrouge</div>
             <ul class="tl-ul">
-              <li id="exp1-li1">Support utilisateur N1/N2 : diagnostics, pannes matérielles et logicielles</li>
-              <li id="exp1-li2">Gestion et suivi des tickets via outil de support interne</li>
-              <li id="exp1-li3">Déploiement de postes, configuration réseau, Active Directory</li>
-              <li id="exp1-li4">Diagnostic réseau : connectivité, IP, pare-feu</li>
+              <li id="exp1-li1">Développement d'un outil de comparaison de PDFs techniques (Python/Streamlit) déployé en production</li>
+              <li id="exp1-li2">Support utilisateur N1/N2, ticketing ServiceNow, déploiement de postes et Active Directory</li>
+              <li id="exp1-li3">Diagnostic réseau, scripts PowerShell d'automatisation, environnement industriel international</li>
             </ul>
             <div class="tl-tags">
-              <span class="tl-tag">Support IT</span><span class="tl-tag">Ticketing</span><span class="tl-tag">Active Directory</span><span class="tl-tag">TCP/IP</span>
+              <span class="tl-tag">Python</span><span class="tl-tag">ServiceNow</span><span class="tl-tag">PowerShell</span><span class="tl-tag">Active Directory</span><span class="tl-tag">TCP/IP</span>
             </div>
           </div>
         </div>
@@ -3092,7 +2947,7 @@ body.day-mode .contact-field {
 
       <!-- LEFT: Form -->
       <div class="contact-left">
-        <div class="section-eyebrow" id="contact-eyebrow">Disponible dès sept. 2026</div>
+        <div class="section-eyebrow" id="contact-eyebrow">Disponible dès maintenant</div>
         <h2 class="section-h" style="margin-bottom:8px;" id="contact-h">Contact<em>.</em></h2>
         <p id="contact-p" style="color:var(--muted2);font-size:15px;line-height:1.7;margin-bottom:24px;max-width:420px;">
           Étudiant ingénieur en alternance à l'ESEO Paris-Vélizy dès septembre 2026, je recherche
@@ -3160,7 +3015,7 @@ body.day-mode .contact-field {
 
 <!-- ══════════ FOOTER ══════════ -->
 <footer>
-  <div id="footer-l">© 2026 <strong>Paurtheiv Krishna Laxman</strong> · BTS CIEL A · Lycée Jean Jaurès · Argenteuil</div>
+  <div id="footer-l">© 2026 <strong>Paurtheiv Krishna Laxman</strong> · Cycle Ingénieur · ESEO Paris-Vélizy</div>
   <div id="footer-clock" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:1px;"></div>
 </footer>
 
@@ -3407,7 +3262,7 @@ var T = {
     "badge-eseo": "✓ Admis ESEO Paris 2026",
     "badge-bts": "BTS CIEL A · Diplômé 2026 · 16/20",
     "badge-iot": "Dev · Réseaux · Cyber",
-    "badge-alt": "Alternance dès sept. 2026",
+    "badge-alt": "En poste — ESEO 2026–2029",
     "btn-projects": "Voir mes projets →",
     "hc-sub": "BTS CIEL A · Diplômé · Session 2026",
     "hc-location": "Argenteuil, 95 — Île-de-France",
@@ -3428,20 +3283,20 @@ var T = {
     "edu2-year": "2024 – 2026",
     "edu3-year": "2022 – 2024",
     "mini-eyebrow": "TPs & Livrables techniques",
-    "contact-eyebrow": "Disponible dès sept. 2026",
+    "contact-eyebrow": "Disponible dès maintenant",
     "contact-h": "Contact.",
     "fl-name": "Votre nom",
     "fl-email": "Votre email",
     "fl-msg": "Votre message",
     "btn-send-txt": "Envoyer le message",
-    "crv-avail": "Disponible pour alternance — sept. 2026",
-    "contact-p": "Titulaire du BTS CIEL A (16/20, session 2026), futur ingénieur en alternance à l&#39;ESEO Paris-Vélizy dès septembre 2026, je recherche une entreprise dans les domaines des systèmes embarqués, réseaux ou cybersécurité. N&#39;hésitez pas à me contacter !",
-    "footer-l": "© 2026 <strong>Paurtheiv Krishna Laxman</strong> · BTS CIEL A · Lycée Jean Jaurès · Argenteuil",
+    "crv-avail": "Disponible pour alternance dès maintenant",
+    "contact-p": "Titulaire du BTS CIEL A (16/20, session 2026), actuellement en cycle ingénieur à l&#39;ESEO Paris-Vélizy (2026–2029), je recherche une entreprise d&#39;accueil pour mon alternance de 3 ans dans les domaines des systèmes, réseaux, cybersécurité ou IA. N&#39;hésitez pas à me contacter !",
+    "footer-l": "© 2026 <strong>Paurtheiv Krishna Laxman</strong> · Cycle Ingénieur · ESEO Paris-Vélizy",
     "footer-r": "Projet <a href=\"#projects\">Smart Gate Jaurès</a> — Système IoT de contrôle d&#39;accès biométrique",
 
-    "about-p1": "Je suis <strong>Paurtheiv Krishna Laxman</strong>, titulaire du <strong>BTS CIEL A</strong> (Cybersécurité, Informatique et Électronique des Réseaux) obtenu en 2026 avec une moyenne de 16/20 au Lycée Jean Jaurès d'Argenteuil, et admis en <strong>cycle ingénieur à l'ESEO Paris-Vélizy</strong> pour la rentrée 2026. Je recherche une alternance de 3 ans en systèmes, réseaux ou cybersécurité (2 semaines entreprise / 2 semaines école).",
+    "about-p1": "Je suis <strong>Paurtheiv Krishna Laxman</strong>, titulaire du <strong>BTS CIEL A</strong> (Cybersécurité, Informatique et Électronique des Réseaux) obtenu en 2026 avec une moyenne de 16/20 au Lycée Jean Jaurès d'Argenteuil, et actuellement en <strong>cycle ingénieur à l'ESEO Paris-Vélizy</strong> (2026–2029). Je recherche une entreprise d'accueil pour mon alternance de 3 ans (systèmes, réseaux, cybersécurité ou IA).",
     "about-p2": "Ce qui me définit : une curiosité technique large. Je programme en <strong>Python, C++, PHP et JavaScript</strong>, je configure des réseaux (TCP/IP, VLAN, DNS/DHCP), je travaille sur des microcontrôleurs <strong>ESP32 et Raspberry Pi</strong>, et je construis des APIs REST. J'aime comprendre comment les systèmes fonctionnent de bout en bout — du composant électronique à l'interface web.",
-    "about-p3": "Mon <strong>stage chez Bilfinger Peters Engineering</strong> (support IT N1/N2, ticketing, déploiement de postes, Active Directory) m'a apporté une première expérience professionnelle concrète. Autonome, rigoureux et à l'aise en équipe, je m'adapte rapidement à de nouveaux environnements techniques.",
+    "about-p3": "Mon <strong>stage chez Bilfinger Peters Engineering</strong> (support IT N1/N2, ticketing ServiceNow, déploiement postes en production, Active Directory, scripts PowerShell) m'a apporté une première expérience professionnelle concrète en environnement industriel international. Autonome, rigoureux et à l'aise en équipe, je m'adapte rapidement à de nouveaux environnements techniques.",
     "about-lang-lbl": "Langues",
     "about-lang-val": "Français (courant) · Anglais (courant) · Tamoul (maternelle)",
 
@@ -3485,12 +3340,12 @@ var T = {
     "ctf-meta": "Équipe : Les Chipies · Compétition nationale · 2026",
     "ctf-desc": "Challenges en analyse, investigation et résolution de problèmes cybersécurité. Compétition nationale CTF — catégories forensics, réseau, cryptographie et investigation numérique.",
 
-    "exp1-role": "Stagiaire Support Informatique — IT Support N1/N2",
+    "exp1-role": "Stagiaire Développement &amp; Support Informatique",
     "exp1-co": "Bilfinger Peters Engineering · Montrouge",
-    "exp1-li1": "Support utilisateur N1/N2 : diagnostics, pannes matérielles et logicielles",
-    "exp1-li2": "Gestion et suivi des tickets via outil de support interne",
-    "exp1-li3": "Déploiement de postes, configuration réseau, Active Directory",
-    "exp1-li4": "Diagnostic réseau : connectivité, IP, pare-feu",
+    "exp1-li1": "Développement d'un outil de comparaison de PDFs techniques (Python/Streamlit) déployé en production",
+    "exp1-li2": "Support utilisateur N1/N2, ticketing ServiceNow, déploiement de postes et Active Directory",
+    "exp1-li3": "Diagnostic réseau, scripts PowerShell d'automatisation, environnement industriel international",
+    "exp1-li4": "",
 
     "exp2-role": "Stagiaire — Fabrication industrielle",
     "exp2-co": "Néon France",
@@ -3529,7 +3384,7 @@ var T = {
     "badge-eseo": "✓ Admitted ESEO Paris 2026",
     "badge-bts": "BTS CIEL A · Graduate 2026 · GPA 16/20",
     "badge-iot": "Dev · Networks · Cyber",
-    "badge-alt": "Apprenticeship from Sept. 2026",
+    "badge-alt": "In position — ESEO 2026–2029",
     "btn-projects": "View my projects →",
     "hc-sub": "BTS CIEL A · Graduate · Class of 2026",
     "hc-location": "Argenteuil, 95 — Île-de-France",
@@ -3550,19 +3405,19 @@ var T = {
     "edu2-year": "2024 – 2026",
     "edu3-year": "2022 – 2024",
     "mini-eyebrow": "Notable school projects",
-    "contact-eyebrow": "Available from Sept. 2026",
+    "contact-eyebrow": "Available now",
     "contact-h": "Contact.",
     "fl-name": "Your name",
     "fl-email": "Your email",
     "fl-msg": "Your message",
     "btn-send-txt": "Send message",
-    "crv-avail": "Available for apprenticeship — Sept. 2026",
-    "contact-p": "BTS CIEL A graduate (GPA 16/20, class of 2026), future apprentice engineer at ESEO Paris-Vélizy (starting Sept. 2026), looking for a company in systems, networks or cybersecurity. Feel free to reach out!",
-    "footer-l": "© 2026 <strong>Paurtheiv Krishna Laxman</strong> · BTS CIEL A · Lycée Jean Jaurès · Argenteuil",
+    "crv-avail": "Available for apprenticeship now",
+    "contact-p": "BTS CIEL A graduate (GPA 16/20, class of 2026), currently enrolled in the engineering cycle at ESEO Paris-Vélizy (2026–2029), looking for a host company for my 3-year apprenticeship in systems, networks, cybersecurity or AI. Feel free to reach out!",
+    "footer-l": "© 2026 <strong>Paurtheiv Krishna Laxman</strong> · Engineering Cycle · ESEO Paris-Vélizy",
     "footer-r": "",
-    "about-p1": "I am <strong>Paurtheiv Krishna Laxman</strong>, holder of a <strong>BTS CIEL A</strong> (Cybersecurity, IT &amp; Electronics) obtained in 2026 with a GPA of 16/20 at Lycée Jean Jaurès in Argenteuil, admitted to the <strong>engineering cycle at ESEO Paris-Vélizy</strong> starting September 2026. I am looking for a 3-year apprenticeship in systems, networks or cybersecurity (2 weeks company / 2 weeks school).",
+    "about-p1": "I am <strong>Paurtheiv Krishna Laxman</strong>, holder of a <strong>BTS CIEL A</strong> (Cybersecurity, IT &amp; Electronics) obtained in 2026 with a GPA of 16/20 at Lycée Jean Jaurès in Argenteuil, currently enrolled in the <strong>engineering cycle at ESEO Paris-Vélizy</strong> (2026–2029). I am looking for a host company for my 3-year apprenticeship (systems, networks, cybersecurity or AI).",
     "about-p2": "What defines me: broad technical curiosity. I program in <strong>Python, C++, PHP and JavaScript</strong>, configure networks (TCP/IP, VLAN, DNS/DHCP), work on <strong>ESP32 and Raspberry Pi</strong> microcontrollers, and build REST APIs. I enjoy understanding how systems work end-to-end — from the electronic component to the web interface.",
-    "about-p3": "My <strong>internship at Bilfinger Peters Engineering</strong> (N1/N2 IT support, ticketing, workstation deployment, Active Directory) gave me concrete professional experience. Autonomous, rigorous and comfortable in a team, I adapt quickly to new technical environments.",
+    "about-p3": "My <strong>internship at Bilfinger Peters Engineering</strong> (N1/N2 IT support, ServiceNow ticketing, workstation deployment to production, Active Directory, PowerShell scripts) gave me concrete professional experience in an international industrial environment. Autonomous, rigorous and comfortable in a team, I adapt quickly to new technical environments.",
     "about-lang-lbl": "Languages",
     "about-lang-val": "French (fluent) · English (fluent) · Tamil (native)",
     "eb1-title": "Embedded Systems",
@@ -3597,12 +3452,12 @@ var T = {
     "ctf-title": "CTF — Passe ton Hack 2026",
     "ctf-meta": "Team: Les Chipies · National competition · 2026",
     "ctf-desc": "Challenges in analysis, investigation and cybersecurity problem-solving. National CTF competition — forensics, network, cryptography and digital investigation categories.",
-    "exp1-role": "IT Support Intern — N1/N2",
+    "exp1-role": "Development &amp; IT Support Intern",
     "exp1-co": "Bilfinger Peters Engineering · Montrouge",
-    "exp1-li1": "N1/N2 user support: diagnostics, hardware and software issues",
-    "exp1-li2": "Ticket management and tracking via internal support tool",
-    "exp1-li3": "Workstation deployment, network configuration, Active Directory",
-    "exp1-li4": "Network diagnostics: connectivity, IP, firewall",
+    "exp1-li1": "Built a technical PDF comparison tool (Python/Streamlit) deployed to production",
+    "exp1-li2": "N1/N2 user support, ServiceNow ticketing, workstation deployment and Active Directory",
+    "exp1-li3": "Network diagnostics, PowerShell automation scripts, international industrial environment",
+    "exp1-li4": "",
     "exp2-role": "Intern — Industrial Manufacturing",
     "exp2-co": "Néon France",
     "exp2-li1": "Manufacturing of LEDs and lamps — technical processes",
@@ -3981,31 +3836,6 @@ document.querySelectorAll('.sft').forEach(function(btn) {
     }
   })();
 
-
-// ═══════════════════════════════════════════════════
-//  THEME TOGGLE — jour / nuit
-// ═══════════════════════════════════════════════════
-(function() {
-  var btn = document.getElementById('theme-toggle');
-  var saved = localStorage.getItem('pk-theme');
-  if (saved === 'day') activate('day');
-
-  function activate(mode) {
-    if (mode === 'day') {
-      document.body.classList.add('day-mode');
-      if (btn) btn.textContent = '☾';
-    } else {
-      document.body.classList.remove('day-mode');
-      if (btn) btn.textContent = '☀';
-    }
-  }
-
-  window.toggleTheme = function() {
-    var isDay = document.body.classList.contains('day-mode');
-    activate(isDay ? 'night' : 'day');
-    localStorage.setItem('pk-theme', isDay ? 'night' : 'day');
-  };
-})();
 
 </script>
 
